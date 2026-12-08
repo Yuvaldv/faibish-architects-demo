@@ -180,3 +180,23 @@ mark.hl { color: inherit; background: none; }
   .brand small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero__stage { position: relative; min-height: 100svh; } }
+
+/* contact form */
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; margin-top: clamp(36px, 5vw, 60px); padding: clamp(24px, 3.4vw, 48px); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--ink); }
+.cform__head, .cform__wide { grid-column: 1 / -1; }
+.cform__head h3 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 2.4vw, 36px); }
+.cform__head p { margin-top: 6px; color: var(--muted); }
+.cform label { display: grid; gap: 8px; }
+.cform label span { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+.cform input, .cform select, .cform textarea { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 1px solid rgba(29,27,23,.22); border-radius: 0; padding: 12px 14px; min-height: 50px; transition: border-color .25s, box-shadow .25s; }
+.cform input[dir="ltr"] { text-align: right; }
+.cform textarea { resize: vertical; min-height: 110px; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154,113,54,.16); }
+.cform { position: relative; }
+.cform .cform__hp { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.cform__foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cform button[disabled] { opacity: .6; cursor: progress; }
+.cform__status { font-weight: 600; }
+.cform__status[data-kind="ok"] { color: #3d6b3a; }
+.cform__status[data-kind="err"] { color: #a33a2a; }
+@media (max-width: 760px) { .cform { grid-template-columns: 1fr; } }
